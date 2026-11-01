@@ -35,7 +35,7 @@ export default function Hero() {
         <button
           type="button"
           onClick={() => setIsImageOpen(true)}
-          className="relative h-18 w-18 xl:h-22 xl:w-22 cursor-pointer overflow-hidden rounded-xl"
+          className="relative h-18 w-18 xl:h-20 xl:w-20 cursor-pointer overflow-hidden rounded-xl"
           aria-label="View profile picture"
         >
           <Image

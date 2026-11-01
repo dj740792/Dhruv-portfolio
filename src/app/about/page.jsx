@@ -38,7 +38,7 @@ export default function About() {
                   />
                 </span>
               </span>
-               <br />I spend a probably unhealthy amount of time staring at websites
+               <br />I spend probably an unhealthy amount of time staring at websites
               and thinking, “how did they make that?”
             </p>
 

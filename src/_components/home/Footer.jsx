@@ -28,7 +28,7 @@ export default function Footer() {
         opacity: 1,
         duration: 0.9,
         ease: "back.out(1.5)",
-      }
+      },
     );
 
     setTimeout(() => {
@@ -37,7 +37,10 @@ export default function Footer() {
   };
 
   return (
-    <footer id="footer" className="mx-auto w-full max-w-200 px-6 pb-8 pt-20 sm:px-10">
+    <footer
+      id="footer"
+      className="mx-auto w-full max-w-200 px-6 pb-8 pt-20 sm:px-10"
+    >
       <div className="flex flex-col gap-10 border-t border-dotted border-neutral-300 pt-8 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="text-2xl font-medium tracking-tight text-neutral-900">
@@ -53,11 +56,7 @@ export default function Footer() {
               {email}
 
               <span ref={iconRef}>
-                {copied ? (
-                  <FiCheck className="text-green-500" />
-                ) : (
-                  <FiCopy />
-                )}
+                {copied ? <FiCheck className="text-green-500" /> : <FiCopy />}
               </span>
             </button>
 
@@ -75,16 +74,22 @@ export default function Footer() {
 
         <div className="flex items-center gap-4">
           {socials.map(({ name, href, icon: Icon }) => (
-            <Link
-              key={name}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={name}
-              className="text-neutral-500 transition-all duration-200 hover:text-neutral-900"
-            >
-              <Icon size={20} />
-            </Link>
+            <div key={name} className="group relative">
+              <Link
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={name}
+                title={name}
+                className="inline-flex text-neutral-500 transition-all duration-200 hover:text-neutral-900"
+              >
+                <Icon size={20} />
+              </Link>
+
+              <span className="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-md border border-neutral-200 px-2 py-1 text-[10px] font-medium text-neutral-600 opacity-0 shadow-sm transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100">
+                {name}
+              </span>
+            </div>
           ))}
         </div>
       </div>
