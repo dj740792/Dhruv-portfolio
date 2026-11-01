@@ -130,7 +130,7 @@ export default function Hero() {
         </p>
 
         <p className="mt-6 max-w-2xl text-center text-xs leading-relaxed text-neutral-500 lg:text-sm 2xl:text-[16px]">
-          I use Next Js, Tailwind, Motion or Gsap to design and develop modern websites where design, functionality, and even the smallest details matter.
+          I use Next.js, Tailwind, Motion or GSAP to design and develop modern websites where design, functionality, and even the smallest details matter.
         </p>
     
       </div>

@@ -27,7 +27,7 @@ export default function Navbar() {
 
   return (
     <nav className="fixed bottom-5 left-1/2 z-50 -translate-x-1/2">
-      <div className="flex h-22 w-[calc(100vw-40px)] max-w-45 items-center justify-center gap-8 rounded-2xl border border-white/50 bg-white/30 px-4 shadow-[0_8px_30px_rgba(0,0,0,0.12),inset_0_1px_1px_rgba(255,255,255,0.9)] backdrop-blur-xl backdrop-saturate-170 ">
+      <div className="flex h-18 lg:h-21 w-[calc(100vw-40px)] max-w-42 items-center justify-center gap-8 rounded-2xl border border-white/50 bg-white/30 px-4 shadow-[0_8px_30px_rgba(0,0,0,0.12),inset_0_1px_1px_rgba(255,255,255,0.9)] backdrop-blur-xl backdrop-saturate-170 ">
         <Link
           href="/about"
           ref={profileRef}
@@ -45,7 +45,7 @@ export default function Navbar() {
             />
           </div>
 
-          <span className="text-sm text-neutral-700">
+          <span className="text-xs text-neutral-700">
             about
           </span>
         </Link>
@@ -67,7 +67,7 @@ export default function Navbar() {
             />
           </div>
 
-          <span className="text-sm text-neutral-700">
+          <span className="text-xs text-neutral-700">
             works
           </span>
         </Link>
