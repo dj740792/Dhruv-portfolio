@@ -4,6 +4,8 @@ import { projects } from "@/constants/project";
 export default function Works() {
   return (
     <section id="works" className="mx-auto w-full max-w-180 px-6 py-30">
+        <div className="flex flex-col gap-10 border-t border-dotted border-neutral-300 sm:flex-row sm:items-end sm:justify-between pt-10">
+        </ div>
       <h2 className="mb-10 text-lg xl:text-xl font-medium">
         Selected Works
       </h2>
