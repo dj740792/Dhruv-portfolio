@@ -1,10 +1,11 @@
 "use client";
 
 import Image from "next/image";
-
 import MailButton from "../ui/MailButton";
 
 export default function Hero() {
+ 
+
   return (
     <section className="mx-auto w-full  max-w-180 px-6 pt-30 ">
       <div className="mx-auto mt-8 w-full ">
@@ -27,19 +28,22 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="mt-8 space-y-5 text-sm sm:text-base leading-relaxed text-neutral-500">
+        <div
+          
+          className="mt-8 space-y-5 text-sm sm:text-base leading-relaxed text-neutral-500"
+        >
           <p>
             hey, <br />
-            I'm Dhruv, a design engineer.
+            I&apos;m Dhruv, a frontend engineer.
           </p>
-          <p className="text-2xl text-neutral-600">
+          <p className="text-3xl text-neutral-900 ">
             I design and develop modern websites where design, functionality,
             and even the smallest details matter.
           </p>
           <p>
-            Always up for some new work, so feel free to reach out and let's
-            chat.
-          </p>{" "}
+            Always up for some new work, so feel free to reach out and
+            let&apos;s chat.
+          </p>
           <div className="bg-black text-white rounded-xl px-2 py-1 w-18 text-center">
             <MailButton />
           </div>

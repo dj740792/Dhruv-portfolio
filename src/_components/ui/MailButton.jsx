@@ -62,7 +62,7 @@ export default function MailButton() {
       {isOpen && (
         <div
           ref={tileRef}
-          className="fixed z-100 w-[calc(100vw-32px)] max-w-135 rounded-3xl border border-neutral-200 bg-white p-3 shadow-[0_12px_40px_rgba(0,0,0,0.12)] sm:p-4"
+          className="fixed z-100 w-[calc(100vw-42px)] max-w-135 rounded-3xl border border-neutral-200  p-3 shadow-[0_12px_40px_rgba(0,0,0,0.12)] sm:p-4 bg-white"
         >
           <div className="drag-handle flex cursor-grab items-start justify-between px-2 py-1 active:cursor-grabbing">
             <div className="flex gap-3">
@@ -71,7 +71,7 @@ export default function MailButton() {
               </div>
 
               <div>
-                <h2 className="text-sm font-medium text-neutral-900">
+                <h2 className="text-start text-sm font-medium text-neutral-900">
                   Say hi, or email me
                 </h2>
 
@@ -112,7 +112,7 @@ export default function MailButton() {
               <div>
                 <label
                   htmlFor="contact-name"
-                  className="mb-1.5 block px-1 text-xs text-neutral-500"
+                  className="text-start mb-1.5 block px-1 text-xs text-neutral-500"
                 >
                   Name
                 </label>
@@ -128,7 +128,7 @@ export default function MailButton() {
               <div>
                 <label
                   htmlFor="contact-email"
-                  className="mb-1.5 block px-1 text-xs text-neutral-500"
+                  className="text-start mb-1.5 block px-1 text-xs text-neutral-500"
                 >
                   Email
                 </label>
@@ -145,7 +145,7 @@ export default function MailButton() {
             <div className="mt-3">
               <label
                 htmlFor="contact-message"
-                className="mb-1.5 block px-1 text-xs text-neutral-500"
+                className="text-start mb-1.5 block px-1 text-xs text-neutral-500"
               >
                 Message
               </label>

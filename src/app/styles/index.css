@@ -42,6 +42,7 @@ body::-webkit-scrollbar {
     align-items: center;
 }
 
+
 .about-name-wave {
     display: inline-block;
     width: 0;
@@ -56,7 +57,7 @@ body::-webkit-scrollbar {
 .about-name-wave-trigger:hover .about-name-wave {
     width: 1.2em;
     opacity: 1;
-    animation: about-name-wave 700ms ease-in-out infinite;
+    animation: about-name-wave 800ms ease-in-out infinite;
 }
 
 @keyframes about-name-wave {
