@@ -13,7 +13,8 @@ export default function Hero() {
   const designTextRef = useRef(null);
   const designBoxRef = useRef(null);
   const draggingRef = useRef(false);
-  const developRef = useRef(false)
+  const developRef = useRef(false);
+  const detailsRef = useRef([]);
 
   useEffect(() => {
     if (!designRef.current) return;
@@ -41,7 +42,7 @@ export default function Hero() {
       },
 
       onRelease() {
-        draggingRef.current= false;
+        draggingRef.current = false;
         gsap.to(designRef.current, {
           x: 0,
           y: 0,
@@ -99,7 +100,25 @@ export default function Hero() {
     });
   };
 
-    
+  const animateDetails = () => {
+    gsap.killTweensOf(detailsRef.current);
+
+    gsap.fromTo(
+      detailsRef.current,
+      {
+        y: 0,
+      },
+      {
+        y: -5,
+        duration: 0.2,
+        stagger: 0.035,
+        ease: "power2.out",
+        yoyo: true,
+        repeat: 1,
+      },
+    );
+  };
+
   return (
     <section className="mx-auto w-full max-w-180 px-5 pt-30">
       <div className="mx-auto mt-8 w-full">
@@ -157,13 +176,26 @@ export default function Hero() {
             </span>{" "}
             and <span className="inline-block text-neutral-500">develop</span>{" "}
             modern websites where design, functionality, and even the smallest{" "}
-            <span className="inline-block text-neutral-500">details</span>{" "}
+            <span
+              onMouseEnter={animateDetails}
+              className="inline-block text-neutral-500 hover:text-neutral-700"
+            >
+              {"details".split("").map((letter, index) => (
+                <span
+                  key={index}
+                  ref={(el) => (detailsRef.current[index] = el)}
+                  className="inline-block"
+                >
+                  {letter}
+                </span>
+              ))}
+            </span>{" "}
             matter.
           </p>
 
           <p>
-            Always up for some new work, so feel free to reach out and
-            let's chat.
+            Always up for some new work, so feel free to reach out and let's
+            chat.
           </p>
 
           <div className="w-18 rounded-xl bg-black px-2 py-1 text-center text-white">
