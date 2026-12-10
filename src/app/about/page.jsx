@@ -16,16 +16,16 @@ export default function About() {
         <section>
           <Link
             href="/"
-            className="max-w-150 text-sm leading-relaxed text-neutral-500 sm:text-base "
+            className="max-w-180 text-sm leading-relaxed text-neutral-700 sm:text-base "
           >
             ⬅ Back{" "}
           </Link>
 
-          <div className="mt-9 space-y-5 text-sm leading-relaxed text-neutral-500 sm:text-base">
+          <div className="mt-9 space-y-5 text-sm leading-relaxed text-neutral-700 sm:text-base">
             <p>
               Hi, I'm{" "}
               <span className="about-name-wave-trigger">
-                <span className="cursor-pointer underline decoration-dotted underline-offset-4">
+                <span className="cursor-pointer underline decoration-dotted underline-offset-4 text-neutral-500">
                   Dhruv.
                 </span>
                 <span className="about-name-wave" aria-hidden="true">
@@ -38,7 +38,7 @@ export default function About() {
                   />
                 </span>
               </span>
-               <br />I spend probably an unhealthy amount of time staring at websites
+               <br />22 yo and I spend probably an unhealthy amount of time staring at websites
               and thinking, “how did they make that?”
             </p>
 
@@ -59,11 +59,11 @@ export default function About() {
         </section>
 
         <section className="mt-14 lg:mt-20">
-          <p className="max-w-150 text-sm leading-relaxed text-neutral-500 sm:text-base">
+          <p className="max-w-180 text-sm leading-relaxed text-neutral-700 sm:text-base">
             Outside of all these , I'm probably somewhere out with friends or
             watching movies while having coffee or practicing my{" "}
             <span
-              className="japanese-greeting-trigger underline decoration-dotted underline-offset-4"
+              className="japanese-greeting-trigger underline decoration-dotted underline-offset-4 text-neutral-500"
               tabIndex={0}
             >
               japanese
@@ -106,14 +106,14 @@ export default function About() {
             <Image
               src="/about.svg"
               alt=""
-              width={150}
-              height={80}
+              width={154}
+              height={42}
               className="absolute  z-10 hidden lg:block lg:-right-50 lg:-top-10"
             />
           </div>
         </section>
 
-        <div className="mt-20 space-y-5 text-sm leading-relaxed text-neutral-500 sm:text-base">
+        <div className="mt-20 space-y-5 text-sm leading-relaxed text-neutral-700 sm:text-base">
           <p>
             Anyway, that's me for now. I'm still figuring things out, still
             building, and probably always will be.

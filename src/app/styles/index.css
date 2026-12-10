@@ -34,6 +34,7 @@ body::-webkit-scrollbar {
 }
 
 .about-doodle {
+    
   animation: about-doodle-float 3s ease-in-out infinite;
 }
 

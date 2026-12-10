@@ -13,6 +13,7 @@ export default function Hero() {
   const designTextRef = useRef(null);
   const designBoxRef = useRef(null);
   const draggingRef = useRef(false);
+  const developRef = useRef(false)
 
   useEffect(() => {
     if (!designRef.current) return;
@@ -98,8 +99,9 @@ export default function Hero() {
     });
   };
 
+    
   return (
-    <section className="mx-auto w-full max-w-180 px-6 pt-30">
+    <section className="mx-auto w-full max-w-180 px-5 pt-30">
       <div className="mx-auto mt-8 w-full">
         <div className="flex items-start justify-between gap-8">
           <div className="flex items-center gap-3">
@@ -123,7 +125,7 @@ export default function Hero() {
         <div className="mt-8 space-y-5 text-sm leading-relaxed text-neutral-700 sm:text-base">
           <p>
             hey, <br />
-            I&apos;m Dhruv, a frontend engineer.
+            I'm Dhruv, a frontend engineer.
           </p>
 
           <p className="text-3xl text-neutral-900">
@@ -161,7 +163,7 @@ export default function Hero() {
 
           <p>
             Always up for some new work, so feel free to reach out and
-            let&apos;s chat.
+            let's chat.
           </p>
 
           <div className="w-18 rounded-xl bg-black px-2 py-1 text-center text-white">
