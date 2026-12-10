@@ -2,13 +2,105 @@
 
 import Image from "next/image";
 import MailButton from "../ui/MailButton";
+import { gsap } from "gsap";
+import { useEffect, useRef } from "react";
+import { Draggable } from "gsap/Draggable";
+
+gsap.registerPlugin(Draggable);
 
 export default function Hero() {
- 
+  const designRef = useRef(null);
+  const designTextRef = useRef(null);
+  const designBoxRef = useRef(null);
+  const draggingRef = useRef(false);
+
+  useEffect(() => {
+    if (!designRef.current) return;
+
+    const draggable = Draggable.create(designRef.current, {
+      type: "x,y",
+
+      bounds: {
+        minX: -20,
+        maxX: 20,
+        minY: -15,
+        maxY: 15,
+      },
+
+      edgeResistance: 0.7,
+
+      onPress() {
+        draggingRef.current = true;
+        animateIn();
+        gsap.to(designRef.current, {
+          scale: 1.03,
+          duration: 0.2,
+          ease: "power2.out",
+        });
+      },
+
+      onRelease() {
+        draggingRef.current= false;
+        gsap.to(designRef.current, {
+          x: 0,
+          y: 0,
+          scale: 1,
+          duration: 0.6,
+          ease: "elastic.out(1, 0.5)",
+        });
+      },
+    })[0];
+
+    return () => {
+      draggable.kill();
+    };
+  }, []);
+
+  const animateIn = () => {
+    gsap.killTweensOf([designTextRef.current, designBoxRef.current]);
+
+    gsap.to(designTextRef.current, {
+      color: "#4f9f62",
+      duration: 0.2,
+      ease: "power2.out",
+    });
+
+    gsap.fromTo(
+      designBoxRef.current,
+      {
+        opacity: 0,
+        scale: 0.96,
+      },
+      {
+        opacity: 1,
+        scale: 1,
+        duration: 0.3,
+        ease: "power2.out",
+      },
+    );
+  };
+
+  const animateOut = () => {
+    if (draggingRef.current) return;
+    gsap.killTweensOf([designTextRef.current, designBoxRef.current]);
+
+    gsap.to(designTextRef.current, {
+      color: "",
+      duration: 0.2,
+      ease: "power2.out",
+    });
+
+    gsap.to(designBoxRef.current, {
+      opacity: 0,
+      scale: 0.96,
+      duration: 0.25,
+      ease: "power2.in",
+    });
+  };
 
   return (
-    <section className="mx-auto w-full  max-w-180 px-6 pt-30 ">
-      <div className="mx-auto mt-8 w-full ">
+    <section className="mx-auto w-full max-w-180 px-6 pt-30">
+      <div className="mx-auto mt-8 w-full">
         <div className="flex items-start justify-between gap-8">
           <div className="flex items-center gap-3">
             <button
@@ -28,23 +120,51 @@ export default function Hero() {
           </div>
         </div>
 
-        <div
-          
-          className="mt-8 space-y-5 text-sm sm:text-base leading-relaxed text-neutral-500"
-        >
+        <div className="mt-8 space-y-5 text-sm leading-relaxed text-neutral-700 sm:text-base">
           <p>
             hey, <br />
             I&apos;m Dhruv, a frontend engineer.
           </p>
-          <p className="text-3xl text-neutral-900 ">
-            I design and develop modern websites where design, functionality,
-            and even the smallest details matter.
+
+          <p className="text-3xl text-neutral-900">
+            I{" "}
+            <span
+              ref={designRef}
+              onMouseEnter={animateIn}
+              onMouseLeave={animateOut}
+              className="relative inline-block cursor-grab text-neutral-500 active:cursor-grabbing"
+            >
+              <span ref={designTextRef} className="relative z-10">
+                design
+              </span>
+
+              <span
+                ref={designBoxRef}
+                className="pointer-events-none absolute -inset-1 opacity-0"
+              >
+                <span className="absolute inset-0 border border-blue-400" />
+
+                <span className="absolute -left-1 -top-1 h-2 w-2 border border-blue-400 bg-white" />
+
+                <span className="absolute -right-1 -top-1 h-2 w-2 border border-blue-400 bg-white" />
+
+                <span className="absolute -bottom-1 -left-1 h-2 w-2 border border-blue-400 bg-white" />
+
+                <span className="absolute -bottom-1 -right-1 h-2 w-2 border border-blue-400 bg-white" />
+              </span>
+            </span>{" "}
+            and <span className="inline-block text-neutral-500">develop</span>{" "}
+            modern websites where design, functionality, and even the smallest{" "}
+            <span className="inline-block text-neutral-500">details</span>{" "}
+            matter.
           </p>
+
           <p>
             Always up for some new work, so feel free to reach out and
             let&apos;s chat.
           </p>
-          <div className="bg-black text-white rounded-xl px-2 py-1 w-18 text-center">
+
+          <div className="w-18 rounded-xl bg-black px-2 py-1 text-center text-white">
             <MailButton />
           </div>
         </div>
