@@ -54,7 +54,7 @@ export default function MailButton() {
         ref={buttonRef}
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="cursor-pointer text-sm text-neutral-500 transition-colors hover:text-neutral-900"
+        className="cursor-pointer z-4 text-sm text-neutral-500 transition-colors hover:text-neutral-900"
       >
         Say hi
       </button>

@@ -13,8 +13,15 @@ export default function Hero() {
   const designTextRef = useRef(null);
   const designBoxRef = useRef(null);
   const draggingRef = useRef(false);
-  const developRef = useRef(false);
   const detailsRef = useRef([]);
+
+  const developWrapRef = useRef(null);
+  const developTrackRef = useRef(null);
+  const developPillRef = useRef(null);
+  const developTextRef = useRef(null);
+  const nextIconRef = useRef(null);
+  const reactIconRef = useRef(null);
+  const developTlRef = useRef(null);
 
   useEffect(() => {
     if (!designRef.current) return;
@@ -57,6 +64,147 @@ export default function Hero() {
       draggable.kill();
     };
   }, []);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const trackWidth = developTrackRef.current?.offsetWidth || 100;
+      const iconSize = 28;
+      const iconGap = 8;
+      const pairWidth = iconSize * 2 + iconGap;
+      const endX = Math.max(trackWidth - pairWidth, 32);
+
+      gsap.set(developPillRef.current, {
+        opacity: 0,
+        scale: 0.44,
+      });
+
+      gsap.set(developTextRef.current, {
+        x: 0,
+        y: 0,
+        opacity: 1,
+      });
+
+      gsap.set([nextIconRef.current, reactIconRef.current], {
+        opacity: 0,
+        x: 0,
+        y: 0,
+        rotation: 0,
+      });
+
+      const tl = gsap.timeline({
+        paused: true,
+      });
+
+      tl.to(
+        developPillRef.current,
+        {
+          opacity: 1,
+          scale: 1,
+          duration: 0.5,
+          ease: "power2.out",
+        },
+        0,
+      )
+        .to(
+          developTextRef.current,
+          {
+            y: -32,
+            opacity: 0,
+            duration: 0.65,
+            ease: "power3.out",
+          },
+          0.16,
+        )
+        .to(
+          [nextIconRef.current, reactIconRef.current],
+          {
+            opacity: 1,
+            duration: 0.28,
+            ease: "power2.out",
+          },
+          0.55,
+        )
+        .to(
+          nextIconRef.current,
+          {
+            x: endX,
+            rotation: 360,
+            duration: 1.4,
+            ease: "none",
+          },
+          0.55,
+        )
+        .to(
+          reactIconRef.current,
+          {
+            x: endX,
+            rotation: 360,
+            duration: 1.4,
+            ease: "none",
+          },
+          0.63,
+        )
+        .to(
+          [nextIconRef.current, reactIconRef.current],
+          {
+            opacity: 0,
+            duration: 0.35,
+            ease: "power2.out",
+          },
+          1.68,
+        )
+        .set(
+          developTextRef.current,
+          {
+            y: 32,
+            opacity: 0,
+          },
+          1.95,
+        )
+        .to(
+          developTextRef.current,
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.7,
+            ease: "power3.out",
+          },
+          1.98,
+        )
+        .to(
+          developPillRef.current,
+          {
+            opacity: 0,
+            scale: 0.96,
+            duration: 0.5,
+            ease: "power2.inOut",
+          },
+          2.25,
+        );
+
+      developTlRef.current = tl;
+    }, developWrapRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  const handleDevelopEnter = () => {
+    const tl = developTlRef.current;
+    if (!tl) return;
+    if (tl.progress() === 1) {
+      tl.restart();
+    } else {
+      tl.play();
+    }
+  };
+
+  const handleDevelopLeave = () => {
+    const tl = developTlRef.current;
+    if (!tl) return;
+    if (tl.progress() > 0 && tl.progress() < 1) {
+      tl.reverse();
+    }
+  };
 
   const animateIn = () => {
     gsap.killTweensOf([designTextRef.current, designBoxRef.current]);
@@ -174,7 +322,51 @@ export default function Hero() {
                 <span className="absolute -bottom-1 -right-1 h-2 w-2 border border-blue-400 bg-white" />
               </span>
             </span>{" "}
-            and <span className="inline-block text-neutral-500">develop</span>{" "}
+            and
+            <span
+              ref={developWrapRef}
+              onMouseEnter={handleDevelopEnter}
+              onMouseLeave={handleDevelopLeave}
+              className="relative mx-1.5 inline-block cursor-pointer align-bottom text-neutral-500"
+            >
+              <span
+                ref={developPillRef}
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-x-1 -inset-y-0.5 rounded-full border border-neutral-400 opacity-0"
+              />
+
+              <span
+                ref={developTrackRef}
+                className="relative block overflow-hidden rounded-full px-0.5"
+              >
+                <span ref={developTextRef} className="inline-block">
+                  develop
+                </span>
+
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 flex items-center gap-2 px-0.5"
+                >
+                  <Image
+                    ref={nextIconRef}
+                    src="/Next.svg"
+                    alt=""
+                    width={28}
+                    height={28}
+                    className="h-7 w-7 shrink-0 rounded-full object-contain opacity-0"
+                  />
+
+                  <Image
+                    ref={reactIconRef}
+                    src="/React.svg"
+                    alt=""
+                    width={28}
+                    height={28}
+                    className="h-7 w-7 shrink-0 rounded-full object-contain opacity-0"
+                  />
+                </span>
+              </span>
+            </span>
             modern websites where design, functionality, and even the smallest{" "}
             <span
               onMouseEnter={animateDetails}
@@ -194,7 +386,7 @@ export default function Hero() {
           </p>
 
           <p>
-            Always up for some new work, so feel free to reach out and let's
+            Always up for some new work, so feel free to reach out or
             chat.
           </p>
 
