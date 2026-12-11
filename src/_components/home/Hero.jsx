@@ -21,7 +21,10 @@ export default function Hero() {
   const developTextRef = useRef(null);
   const nextIconRef = useRef(null);
   const reactIconRef = useRef(null);
+  const speedLinesRef = useRef(null);
+  const speedStreakRefs = useRef([]);
   const developTlRef = useRef(null);
+  const leaveTweenRef = useRef(null);
 
   useEffect(() => {
     if (!designRef.current) return;
@@ -91,6 +94,17 @@ export default function Hero() {
         rotation: 0,
       });
 
+      gsap.set(speedLinesRef.current, {
+        opacity: 0,
+        x: -16,
+      });
+
+      gsap.set(speedStreakRefs.current, {
+        opacity: 0.35,
+        scaleX: 0.65,
+        transformOrigin: "right center",
+      });
+
       const tl = gsap.timeline({
         paused: true,
       });
@@ -100,7 +114,7 @@ export default function Hero() {
         {
           opacity: 1,
           scale: 1,
-          duration: 0.5,
+          duration: 0.45,
           ease: "power2.out",
         },
         0,
@@ -110,48 +124,81 @@ export default function Hero() {
           {
             y: -32,
             opacity: 0,
-            duration: 0.65,
+            duration: 0.55,
             ease: "power3.out",
           },
-          0.16,
+          0.12,
         )
         .to(
           [nextIconRef.current, reactIconRef.current],
           {
             opacity: 1,
-            duration: 0.28,
+            duration: 0.22,
             ease: "power2.out",
           },
-          0.55,
+          0.45,
+        )
+        .to(
+          speedLinesRef.current,
+          {
+            opacity: 0.7,
+            duration: 0.2,
+            ease: "power2.out",
+          },
+          0.46,
+        )
+        .to(
+          speedLinesRef.current,
+          {
+            x: endX - 10,
+            duration: 0.95,
+            ease: "none",
+          },
+          0.46,
+        )
+        .to(
+          speedStreakRefs.current,
+          {
+            scaleX: 1.15,
+            opacity: 0.75,
+            duration: 0.24,
+            stagger: {
+              each: 0.06,
+              repeat: 2,
+              yoyo: true,
+            },
+            ease: "sine.inOut",
+          },
+          0.48,
         )
         .to(
           nextIconRef.current,
           {
             x: endX,
             rotation: 360,
-            duration: 1.4,
+            duration: 0.95,
             ease: "none",
           },
-          0.55,
+          0.45,
         )
         .to(
           reactIconRef.current,
           {
             x: endX,
             rotation: 360,
-            duration: 1.4,
+            duration: 0.95,
             ease: "none",
           },
-          0.63,
+          0.51,
         )
         .to(
-          [nextIconRef.current, reactIconRef.current],
+          [nextIconRef.current, reactIconRef.current, speedLinesRef.current],
           {
             opacity: 0,
-            duration: 0.35,
+            duration: 0.28,
             ease: "power2.out",
           },
-          1.68,
+          1.22,
         )
         .set(
           developTextRef.current,
@@ -159,27 +206,27 @@ export default function Hero() {
             y: 32,
             opacity: 0,
           },
-          1.95,
+          1.42,
         )
         .to(
           developTextRef.current,
           {
             y: 0,
             opacity: 1,
-            duration: 0.7,
+            duration: 0.6,
             ease: "power3.out",
           },
-          1.98,
+          1.45,
         )
         .to(
           developPillRef.current,
           {
             opacity: 0,
             scale: 0.96,
-            duration: 0.5,
+            duration: 0.4,
             ease: "power2.inOut",
           },
-          2.25,
+          1.68,
         );
 
       developTlRef.current = tl;
@@ -191,18 +238,57 @@ export default function Hero() {
   const handleDevelopEnter = () => {
     const tl = developTlRef.current;
     if (!tl) return;
-    if (tl.progress() === 1) {
-      tl.restart();
-    } else {
-      tl.play();
+
+    if (leaveTweenRef.current) {
+      leaveTweenRef.current.kill();
+      leaveTweenRef.current = null;
     }
+
+    tl.restart();
   };
 
   const handleDevelopLeave = () => {
     const tl = developTlRef.current;
     if (!tl) return;
+
     if (tl.progress() > 0 && tl.progress() < 1) {
-      tl.reverse();
+      tl.pause();
+
+      if (leaveTweenRef.current) {
+        leaveTweenRef.current.kill();
+      }
+
+      leaveTweenRef.current = gsap
+        .timeline()
+        .to(
+          [nextIconRef.current, reactIconRef.current, speedLinesRef.current],
+          {
+            opacity: 0,
+            duration: 0.18,
+            ease: "power2.out",
+          },
+          0,
+        )
+        .to(
+          developPillRef.current,
+          {
+            opacity: 0,
+            scale: 0.44,
+            duration: 0.22,
+            ease: "power2.out",
+          },
+          0,
+        )
+        .to(
+          developTextRef.current,
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.28,
+            ease: "power2.out",
+          },
+          0.04,
+        );
     }
   };
 
@@ -347,13 +433,47 @@ export default function Hero() {
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 flex items-center gap-2 px-0.5"
                 >
+                  <svg
+                    ref={speedLinesRef}
+                    viewBox="0 0 48 28"
+                    className="pointer-events-none absolute left-0 h-7 w-11 shrink-0 text-neutral-400/75 opacity-0"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                  >
+                    <line
+                      ref={(el) => (speedStreakRefs.current[0] = el)}
+                      x1="6"
+                      y1="9"
+                      x2="38"
+                      y2="9"
+                      strokeWidth="1.25"
+                    />
+                    <line
+                      ref={(el) => (speedStreakRefs.current[1] = el)}
+                      x1="2"
+                      y1="14"
+                      x2="42"
+                      y2="14"
+                      strokeWidth="1.5"
+                    />
+                    <line
+                      ref={(el) => (speedStreakRefs.current[2] = el)}
+                      x1="10"
+                      y1="19"
+                      x2="36"
+                      y2="19"
+                      strokeWidth="1.2"
+                    />
+                  </svg>
+
                   <Image
                     ref={nextIconRef}
                     src="/Next.svg"
                     alt=""
                     width={28}
                     height={28}
-                    className="h-7 w-7 shrink-0 rounded-full object-contain opacity-0"
+                    className="relative z-10 h-7 w-7 shrink-0 rounded-full object-contain opacity-0"
                   />
 
                   <Image
@@ -362,7 +482,7 @@ export default function Hero() {
                     alt=""
                     width={28}
                     height={28}
-                    className="h-7 w-7 shrink-0 rounded-full object-contain opacity-0"
+                    className="relative z-10 h-7 w-7 shrink-0 rounded-full object-contain opacity-0"
                   />
                 </span>
               </span>
@@ -384,12 +504,7 @@ export default function Hero() {
             </span>{" "}
             matter.
           </p>
-
-          <p>
-            Always up for some new work, so feel free to reach out or
-            chat.
-          </p>
-
+          <p>Always up for some new work, so feel free to reach out or chat.</p>
           <div className="w-18 rounded-xl bg-black px-2 py-1 text-center text-white">
             <MailButton />
           </div>
