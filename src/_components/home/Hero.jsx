@@ -1,10 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import MailButton from "../ui/MailButton";
 import { gsap } from "gsap";
 import { useEffect, useRef } from "react";
 import { Draggable } from "gsap/Draggable";
+import ContactBar from "../ui/ContactBar";
 
 gsap.registerPlugin(Draggable);
 
@@ -375,10 +375,10 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="mt-8 space-y-5 text-sm leading-relaxed text-neutral-700 sm:text-base">
+        <div className="mt-8 space-y-5 text-sm leading-relaxed text-neutral-700 xl:text-lg">
           <p>
-            hey, <br />
-            I'm Dhruv, a frontend engineer.
+            Hey, <br />
+            I'm Dhruv, a Design engineer.
           </p>
 
           <p className="text-3xl text-neutral-900">
@@ -505,8 +505,8 @@ export default function Hero() {
             matter.
           </p>
           <p>Always up for some new work, so feel free to reach out or chat.</p>
-          <div className="w-18 rounded-xl bg-black px-2 py-1 text-center text-white">
-            <MailButton />
+          <div>
+            <ContactBar />
           </div>
         </div>
       </div>
