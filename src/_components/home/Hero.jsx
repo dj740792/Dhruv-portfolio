@@ -356,10 +356,8 @@ export default function Hero() {
 
   return (
     <section className="mx-auto w-full max-w-180 px-5 ">
-      <div className="flex justify-end pt-10">
-        <CityTime />
-      </div>
-      <div className="mx-auto mt-8 w-full pt-20">
+
+      <div className="mx-auto mt-8 w-full pt-30">
         <div className="flex items-start justify-between gap-8">
           <div className="flex items-center gap-3">
             <button
