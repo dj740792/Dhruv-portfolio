@@ -5,6 +5,7 @@ import { gsap } from "gsap";
 import { useEffect, useRef } from "react";
 import { Draggable } from "gsap/Draggable";
 import ContactBar from "../ui/ContactBar";
+import CityTime from "../ui/CityTime";
 
 gsap.registerPlugin(Draggable);
 
@@ -354,8 +355,11 @@ export default function Hero() {
   };
 
   return (
-    <section className="mx-auto w-full max-w-180 px-5 pt-30">
-      <div className="mx-auto mt-8 w-full">
+    <section className="mx-auto w-full max-w-180 px-5 ">
+      <div className="flex justify-end pt-10">
+        <CityTime />
+      </div>
+      <div className="mx-auto mt-8 w-full pt-20">
         <div className="flex items-start justify-between gap-8">
           <div className="flex items-center gap-3">
             <button
