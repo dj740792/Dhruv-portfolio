@@ -17,7 +17,7 @@ export default function ProjectCard({ project }) {
   return (
     <Link href={href} className="group block w-full">
       <div className="flex aspect-[1.80/1.1] items-center justify-center overflow-hidden rounded-xl bg-[#f5f5f5]">
-        <div className="w-[85%] overflow-hidden rounded-xl transition-transform duration-300 group-hover:scale-[1.02]">
+        <div className="w-[85%] overflow-hidden rounded-xl transition-transform duration-300 ">
           <video
             preload="auto"
             ref={videoRef}

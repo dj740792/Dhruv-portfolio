@@ -16,7 +16,7 @@ export default function About() {
         <section>
           <Link
             href="/"
-            className="text-sm leading-relaxed text-neutral-700 sm:text-base "
+            className="text-xs leading-relaxed text-neutral-700 sm:text-xs "
           >
             ⬅ Back{" "}
           </Link>
