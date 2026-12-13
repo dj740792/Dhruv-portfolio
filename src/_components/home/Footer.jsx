@@ -61,7 +61,7 @@ export default function Footer() {
                 title={name}
                 className="inline-flex text-neutral-500 transition-all duration-200 hover:text-neutral-900"
               >
-                <Icon size={20} />
+                <Icon className="h-4 w-4 sm:h-4 sm:w-4 lg:h-5 lg:w-5" />
               </Link>
 
               <span className="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-md border border-neutral-200 px-2 py-1 text-[10px] font-medium text-neutral-600 opacity-0 shadow-sm transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100">

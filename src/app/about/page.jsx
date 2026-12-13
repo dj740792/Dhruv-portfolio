@@ -12,11 +12,11 @@ const yujiMai = Kiwi_Maru({
 export default function About() {
   return (
     <>
-      <main className="mx-auto w-full max-w-200 px-6 pt-32 sm:px-10">
+      <main className="mx-auto w-full max-w-180 px-6 pt-32 sm:px-10">
         <section>
           <Link
             href="/"
-            className="max-w-180 text-sm leading-relaxed text-neutral-700 sm:text-base "
+            className="text-sm leading-relaxed text-neutral-700 sm:text-base "
           >
             ⬅ Back{" "}
           </Link>

@@ -29,7 +29,7 @@ export default function CityTime() {
   }, []);
 
   return (
-    <span className="inline-flex items-center gap-2 text-sm tabular-nums text-neutral-500 xl:text-md">
+    <span className="inline-flex items-center gap-2 text-xs tabular-nums text-neutral-500 sm:text-xs xl:text-sm">
       <span>New Delhi</span>
       <span className="inline-flex items-baseline gap-1">
         <span>{time || "--:--"}</span>
