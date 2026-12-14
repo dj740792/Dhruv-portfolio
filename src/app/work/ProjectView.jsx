@@ -56,16 +56,20 @@ export default function ProjectView({ project }) {
       <div data-animate className="mt-2">
         <div className="overflow-hidden rounded-xl ">
           {project.video ? (
-            <video
-              src={project.video}
-              preload="auto"
-              ref={videoRef}
-              autoPlay
-              muted
-              loop
-              playsInline
-              className="aspect-16/10 w-full rounded-lg object-contain "
-            />
+            <Link 
+            href={project.href}
+            >
+              <video
+                src={project.video}
+                preload="auto"
+                ref={videoRef}
+                autoPlay
+                muted
+                loop
+                playsInline
+                className="aspect-16/10 w-full rounded-lg object-contain "
+              />
+            </Link>
           ) : (
             galleryItems[0] && (
               <div className="relative aspect-16/10 w-full overflow-hidden rounded-lg">
