@@ -36,7 +36,7 @@ export default function ProjectView({ project }) {
     <main ref={containerRef} className="mx-auto w-full max-w-180 px-5 pt-32 ">
       <div data-animate>
         <Link
-          href="/#works"
+          href="/"
           className="text-xs sm:text-xs leading-relaxed text-neutral-700"
         >
           ⬅ Back{" "}
@@ -86,7 +86,7 @@ export default function ProjectView({ project }) {
       {project.techStack?.length > 0 && (
         <div data-animate className="mt-6 rounded-xl bg-[#f4f4f4] px-5 py-4">
           <h2 className="text-xs font-medium text-neutral-400">Tech Stack</h2>
-          <p className="mt-1.5 text-xs leading-relaxed text-neutral-700 sm:text-sm">
+          <p className="mt-1.5 text-xs leading-relaxed text-neutral-700 flex sm:text-sm">
             {project.techStack.join(", ")}
           </p>
         </div>
