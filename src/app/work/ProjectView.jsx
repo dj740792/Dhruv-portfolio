@@ -54,7 +54,6 @@ export default function ProjectView({ project }) {
       </header>
 
       <div data-animate className="mt-2">
-
         <div className="overflow-hidden rounded-xl ">
           {project.video ? (
             <video
@@ -83,24 +82,23 @@ export default function ProjectView({ project }) {
           )}
         </div>
       </div>
+      {project.whyMade && (
+        <section data-animate className="mt-7 space-y-3">
+          <h2 className="text-xl font-medium tracking-tight text-neutral-900">
+            Why I made this
+          </h2>
+          <p className="  text-md leading-7 text-neutral-600">
+            {project.whyMade}
+          </p>
+        </section>
+      )}
       {project.techStack?.length > 0 && (
-        <div data-animate className="mt-6 rounded-xl bg-[#f4f4f4] px-5 py-4">
+        <div data-animate className="mt-9 rounded-xl bg-[#f4f4f4] px-5 py-4">
           <h2 className="text-xs font-medium text-neutral-400">Tech Stack</h2>
           <p className="mt-1.5 text-xs leading-relaxed text-neutral-700 flex sm:text-sm">
             {project.techStack.join(", ")}
           </p>
         </div>
-      )}
-
-      {project.whyMade && (
-        <section data-animate className="mt-8 space-y-2">
-          <h2 className="text-xl font-medium text-neutral-900">
-            Why i made this?
-          </h2>
-          <p className="text-sm leading-relaxed text-neutral-500 sm:text-sm">
-            {project.whyMade}
-          </p>
-        </section>
       )}
 
       {galleryItems.length > 0 && (
