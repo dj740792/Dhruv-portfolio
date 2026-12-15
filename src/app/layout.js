@@ -1,20 +1,21 @@
 import "./styles/index.css";
 import "lenis/dist/lenis.css";
-import {  Poppins, Caveat } from "next/font/google";
+import { Poppins, Caveat } from "next/font/google";
 import LenisProvider from "@/_components/ui/LenisProvider";
 import Navbar from "@/_components/ui/Navbar";
 import Footer from "@/_components/home/Footer";
+import { socials } from "@/constants/socials";
 
 const poppins = Poppins({
   subsets: ["latin"],
   weight: "400",
-  display:"swap"
+  display: "swap",
 });
 
 const caveat = Caveat({
   subsets: ["latin"],
   weight: "600",
-  display:"swap"
+  display: "swap",
 });
 
 export const metadata = {
@@ -36,7 +37,7 @@ export const metadata = {
     "React Developer",
     "Portfolio",
     "Design Engineer",
-    "Web Designer"
+    "Web Designer",
   ],
 
   authors: [{ name: "Dhruv Jha" }],
@@ -65,12 +66,31 @@ export const metadata = {
   },
 };
 
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Dhruv Jha",
+  url: "https://dhruv-portfolio-lac.vercel.app",
+  description:
+    "I build interactive and visually engaging websites with React, Next.js, and GSAP, turning ideas and designs into real products.",
+  sameAs: socials
+    .filter((item) => item.href.startsWith("http"))
+    .map((item) => item.href),
+};
+
 export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
       className={`${poppins.variable} ${caveat.variable} h-full antialiased`}
     >
+      <head>
+        <link rel="me" href="https://portfolios.here/dhruv-jha" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
+      </head>
       <body className={`${poppins.className}`}>
         <LenisProvider>
           <Navbar />
